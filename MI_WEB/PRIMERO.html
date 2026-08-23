@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedro Castillo // SysAdmin & CyberSecurity Portfolio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #030d08;
+      --bg-surface: rgba(6, 26, 17, 0.75);
+      --bg-card: rgba(10, 36, 24, 0.7);
+      --border-subtle: rgba(34, 197, 94, 0.2);
+      --border-glow: rgba(74, 222, 128, 0.45);
+      
+      --neon-green: #22c55e;
+      --neon-accent: #4ade80;
+      
+      --text-main: #f0fdf4;
+      --text-muted: #86efac;
+      --text-dim: #4b7a60;
+      
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Navbar Píldora */
+    header {
+      position: sticky;
+      top: 1.25rem;
+      z-index: 50;
+      margin-bottom: 2.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .nav-bar {
+      background: rgba(6, 26, 17, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(34, 197, 94, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      text-decoration: none;
+      padding-left: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-indicator {
+      width: 8px;
+      height: 8px;
+      background: var(--neon-green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--neon-green);
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    .tab-btn.active {
+      background: var(--neon-green);
+      color: #030d08;
+      font-weight: 700;
+      box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+    }
+
+    /* Pestañas */
+    .tab-view {
+      display: none;
+      animation: viewEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      flex: 1;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero / Portada */
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 820px) {
+      .hero-container { grid-template-columns: 1fr; }
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: var(--neon-accent);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1.hero-title {
+      font-size: 2.85rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 40%, var(--neon-accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-bio {
+      color: #9cdbb6;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      margin-bottom: 1.8rem;
+    }
+
+    .cta-container {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-glow {
+      background: var(--neon-green);
+      color: #030d08;
+      border: none;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.35);
+    }
+    .btn-glow:hover {
+      background: var(--neon-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      backdrop-filter: blur(8px);
+    }
+    .btn-outline:hover {
+      border-color: var(--border-glow);
+      background: rgba(10, 36, 24, 0.9);
+      transform: translateY(-2px);
+    }
+
+    /* Terminal */
+    .terminal-window {
+      background: rgba(3, 13, 8, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+    }
+
+    .term-bar {
+      background: rgba(6, 26, 17, 0.95);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .term-dots { display: flex; gap: 6px; }
+    .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .t-dot.d-red { background: #ef4444; }
+    .t-dot.d-yellow { background: #f59e0b; }
+    .t-dot.d-green { background: #10b981; }
+    .term-title { font-size: 0.72rem; color: var(--text-dim); }
+
+    .term-console {
+      padding: 1rem;
+      height: 230px;
+      overflow-y: auto;
+      color: #9cdbb6;
+      line-height: 1.6;
+    }
+    .term-console::-webkit-scrollbar { width: 4px; }
+    .term-console::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 2px; }
+
+    .term-prompt { color: var(--neon-accent); font-weight: 700; }
+    .term-cmd { color: #fff; }
+    .term-out { color: #6ee7b7; margin-bottom: 0.4rem; }
+    
+    .term-input-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .term-input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      flex: 1;
+    }
+
+    /* Grid y Tarjetas */
+    .sec-header {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+    .sec-header::before {
+      content: '//';
+      font-family: var(--font-mono);
+      color: var(--neon-accent);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .tilt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.4rem;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+    .tilt-card:hover {
+      border-color: var(--border-glow);
+      box-shadow: 0 10px 30px -10px rgba(34, 197, 94, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 0.75rem;
+    }
+    .card-icon {
+      font-size: 1.25rem;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid var(--border-subtle);
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+
+    .tags-cloud { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.75rem; }
+    .pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      background: rgba(3, 13, 8, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      color: #a7f3d0;
+    }
+    .pill.highlight {
+      border-color: rgba(74, 222, 128, 0.4);
+      color: var(--neon-accent);
+      background: rgba(34, 197, 94, 0.08);
+    }
+
+    /* Timeline */
+    .timeline-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .timeline-node {
+      border-left: 2px solid var(--border-subtle);
+      padding-left: 1.25rem;
+      position: relative;
+    }
+    .timeline-node::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green);
+    }
+    .t-heading { font-weight: 700; font-size: 1.05rem; color: #fff; }
+    .t-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--neon-accent);
+      margin: 0.2rem 0 0.4rem;
+    }
+    .t-body { color: #9cdbb6; font-size: 0.92rem; }
+
+    /* Contacto */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 820px) {
+      .contact-wrapper { grid-template-columns: 1fr; }
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      color: var(--text-main);
+      text-decoration: none;
+      margin-bottom: 0.8rem;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s;
+    }
+    .contact-item:hover {
+      border-color: var(--neon-accent);
+      background: rgba(10, 36, 24, 0.95);
+      transform: translateX(4px);
+    }
+    .contact-item-icon {
+      font-size: 1.25rem;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid var(--border-subtle);
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+    .c-tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--neon-accent); }
+    .c-text { font-weight: 600; font-size: 0.95rem; }
+
+    .form-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+    }
+
+    .form-row { margin-bottom: 1rem; }
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--neon-accent);
+      margin-bottom: 0.35rem;
+    }
+    .form-input-field {
+      width: 100%;
+      background: rgba(3, 13, 8, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+    .form-input-field:focus {
+      outline: none;
+      border-color: var(--neon-accent);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
+    }
+    textarea.form-input-field { min-height: 100px; resize: vertical; }
+
+    footer {
+      margin-top: auto;
+      padding-top: 3rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas de Fondo Interactivo -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="app-wrapper">
+    
+    <!-- Navbar Flotante Estilo Píldora -->
+    <header>
+      <nav class="nav-bar">
+        <a href="#" class="brand" onclick="showTab('view-hero'); return false;">
+          <span class="brand-indicator"></span>
+          <span>Pedro Castillo</span>
+        </a>
+
+        <div class="nav-tabs">
+          <button class="tab-btn active" onclick="showTab('view-hero')">Inicio</button>
+          <button class="tab-btn" onclick="showTab('view-skills')">Skills</button>
+          <button class="tab-btn" onclick="showTab('view-exp')">Experiencia</button>
+          <button class="tab-btn" onclick="showTab('view-contact')">Contacto</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ================= 1. PORTADA ================= -->
+    <div id="view-hero" class="tab-view active">
+      <div class="hero-container">
+        <div>
+          <div class="status-tag">
+            <span>●</span> ESTADO: DISPONIBLE PARA PROYECTOS
+          </div>
+          <h1 class="hero-title">Pedro Castillo Ortuño</h1>
+          <p class="hero-bio">
+            Administrador de Sistemas en Red (ASIR) enfocado en <strong>Ciberseguridad</strong>, <strong>Hardening de Redes</strong> y <strong>Automatización</strong> mediante scripting en entornos Linux, Windows Server y Cloud.
+          </p>
+          <div class="cta-container">
+            <button class="btn btn-glow" onclick="showTab('view-contact')">Contáctame Directamente</button>
+            <button class="btn btn-outline" onclick="showTab('view-skills')">Ver Stack Técnico</button>
+          </div>
+        </div>
+
+        <!-- Terminal Interactiva -->
+        <div class="terminal-window">
+          <div class="term-bar">
+            <div class="term-dots">
+              <span class="t-dot d-red"></span>
+              <span class="t-dot d-yellow"></span>
+              <span class="t-dot d-green"></span>
+            </div>
+            <span class="term-title">bash - session #049</span>
+          </div>
+          <div class="term-console" id="terminal-out">
+            <div class="term-out">Bienvenido a la consola interactiva de Pedro Castillo.</div>
+            <div class="term-out">Escribe <span style="color:var(--neon-accent);">'help'</span> para ver comandos disponibles.</div>
+            <br>
+            <div><span class="term-prompt">pedro@sys:~$</span> <span class="term-cmd">whoami</span></div>
+            <div class="term-out">Pedro Castillo Ortuño // SysAdmin & CyberSec</div>
+            <div><span class="term-prompt">pedro@sys:~$</span> <span class="term-cmd">cat location.txt</span></div>
+            <div class="term-out">📍 Murcia, España (Nonduermas) | Carnet B + Vehículo Propio</div>
+          </div>
+          <div style="padding: 0 1rem 0.8rem; background: rgba(3, 13, 8, 0.9);">
+            <div class="term-input-line">
+              <span class="term-prompt">pedro@sys:~$</span>
+              <input type="text" id="term-in" class="term-input" autocomplete="off" spellcheck="false" placeholder="escribe un comando...">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Métricas Destacadas -->
+      <div class="cards-grid">
+        <div class="tilt-card">
+          <div class="card-top">
+            <div class="card-icon">🛡️</div>
+            <div class="card-title">Ciberseguridad</div>
+          </div>
+          <p style="color: #9cdbb6; font-size: 0.9rem;">Hardening, VPNs, Firewalls y auditoría defensiva perimetral.</p>
+        </div>
+        <div class="tilt-card">
+          <div class="card-top">
+            <div class="card-icon">⚡</div>
+            <div class="card-title">Scripting & DevOps</div>
+          </div>
+          <p style="color: #9cdbb6; font-size: 0.9rem;">Automatización con Bash/PowerShell y despliegues con Docker.</p>
+        </div>
+        <div class="tilt-card">
+          <div class="card-top">
+            <div class="card-icon">☁️</div>
+            <div class="card-title">Cloud Ready</div>
+          </div>
+          <p style="color: #9cdbb6; font-size: 0.9rem;">Bases sólidas en arquitecturas AWS y Azure con monitorización activa.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 2. SKILLS ================= -->
+    <div id="view-skills" class="tab-view">
+      <h2 class="sec-header">Competencias & Tecnologías</h2>
+      <div class="cards-grid">
+        
+        <div class="tilt-card">
+          <div class="card-top">
+            <div class="card-icon">🔒</div>
+            <div class="card-title">Seguridad & Redes</div>
+          </div>
+          <div class="tags-cloud">
+            <span class="pill highlight">Firewalls</span>
+            <span class="pill highlight">VPNs</span>
+            <span class="pill highlight">Routing & Switching</span>
+            <span class="pill">Protocolos TCP/IP</span>
+            <span class="pill">Desarrollo Seguro</span>
+          </div>
+        </div>
+
+        <div class="tilt-card">
+          <div class="card-top">
+            <div class="card-icon">💻</div>
+            <div class="card-title">Sistemas Operativos & Cloud</div>
+          </div>
+          <div class="tags-cloud">
+            <span class="pill highlight">Linux (Debian/RHEL)</span>
+            <span class="pill highlight">Windows Server</span>
+            <span class="pill">Docker</span>
+            <span class="pill">Hipervisores</span>
+            <span class="pill">AWS</span>
+            <span class="pill">Azure</span>
+          </div>
+        </div>
+
+        <div class="tilt-card">
+          <div class="card-top">
+            <div class="card-icon">⚙️</div>
+            <div class="card-title">Scripting & Desarrollo</div>
+          </div>
+          <div class="tags-cloud">
+            <span class="pill highlight">Bash Scripting</span>
+            <span class="pill highlight">PowerShell</span>
+            <span class="pill">PHP</span>
+            <span class="pill">Java</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">HTML5 / CSS</span>
+          </div>
+        </div>
+
+        <div class="tilt-card">
+          <div class="card-top">
+            <div class="card-icon">🌐</div>
+            <div class="card-title">Idiomas</div>
+          </div>
+          <div class="tags-cloud">
+            <span class="pill">Español (Nativo)</span>
+            <span class="pill highlight">Inglés (B2 Intermedio Alto)</span>
+            <span class="pill">Francés (A2 Básico)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= 3. EXPERIENCIA ================= -->
+    <div id="view-exp" class="tab-view">
+      <h2 class="sec-header">Historial Profesional & Académico</h2>
+      <div class="tilt-card">
+        <div class="timeline-wrap">
+          
+          <div class="timeline-node">
+            <div class="t-heading">Curso de Especialización en Ciberseguridad en Entornos TI</div>
+            <div class="t-meta">Ilerna // Septiembre 2026 – En curso</div>
+            <p class="t-body">Formación avanzada en análisis forense, bastionado de sistemas operativos, monitorización SIEM y respuesta ante brechas de seguridad.</p>
+          </div>
+
+          <div class="timeline-node">
+            <div class="t-heading">Técnico de Sistemas en Prácticas (FCT) — Ticarum</div>
+            <div class="t-meta">Marzo 2026 – Junio 2026 (Murcia)</div>
+            <p class="t-body">Monitorización continua de bases de datos, automatización de tareas operativas mediante scripting (Bash y PowerShell) y soporte ágil a incidencias.</p>
+          </div>
+
+          <div class="timeline-node">
+            <div class="t-heading">CFGS Administración de Sistemas Informáticos en Red (ASIR)</div>
+            <div class="t-meta">2024 – 2026</div>
+            <p class="t-body">Implantación de sistemas operativos, servicios web, balanceo de carga, virtualización y gestión de infraestructura de red.</p>
+          </div>
+
+          <div class="timeline-node">
+            <div class="t-heading">Bachillerato de Ciencias</div>
+            <div class="t-meta">I.E.S. Saavedra Fajardo // 2022 – 2024</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 4. CONTACTO ================= -->
+    <div id="view-contact" class="tab-view">
+      <h2 class="sec-header">Canales de Contacto Directo</h2>
+      <div class="contact-wrapper">
+        
+        <div>
+          <a href="mailto:papuboy049t@hotmail.com" class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div>
+              <div class="c-tag">CORREO PRINCIPAL</div>
+              <div class="c-text">papuboy049t@hotmail.com</div>
+            </div>
+          </a>
+
+          <a href="tel:+34663313974" class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div>
+              <div class="c-tag">TELÉFONO / WHATSAPP</div>
+              <div class="c-text">+34 663 31 39 74</div>
+            </div>
+          </a>
+
+          <a href="https://linkedin.com" target="_blank" class="contact-item">
+            <div class="contact-item-icon">💼</div>
+            <div>
+              <div class="c-tag">RED PROFESIONAL</div>
+              <div class="c-text">Ver Perfil en LinkedIn →</div>
+            </div>
+          </a>
+
+          <div class="contact-item" style="cursor: default;">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="c-tag">UBICACIÓN & MOVILIDAD</div>
+              <div class="c-text">Murcia, España · Carnet B (Coche propio)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <form action="mailto:papuboy049t@hotmail.com" method="post" enctype="text/plain">
+            <div class="form-row">
+              <label for="fname" class="form-label">&gt; Nombre / Empresa</label>
+              <input type="text" id="fname" name="Nombre" class="form-input-field" placeholder="Ej. Reclutador / Empresa IT" required>
+            </div>
+            <div class="form-row">
+              <label for="femail" class="form-label">&gt; Tu Email de Contacto</label>
+              <input type="email" id="femail" name="Email" class="form-input-field" placeholder="contacto@empresa.com" required>
+            </div>
+            <div class="form-row">
+              <label for="fmsg" class="form-label">&gt; Mensaje</label>
+              <textarea id="fmsg" name="Mensaje" class="form-input-field" placeholder="Escribe aquí los detalles del puesto o propuesta..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-glow" style="width: 100%; justify-content: center;">Enviar Mensaje Directo</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 Pedro Castillo Ortuño · SysAdmin & Ciberseguridad Portfolio</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+      const targetView = document.getElementById(tabId);
+      if (targetView) targetView.classList.add('active');
+
+      const targetBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => 
+        b.getAttribute('onclick').includes(tabId)
+      );
+      if (targetBtn) targetBtn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const termInput = document.getElementById('term-in');
+    const termOut = document.getElementById('terminal-out');
+
+    if (termInput) {
+      termInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          const val = this.value.trim().toLowerCase();
+          this.value = '';
+          
+          printLine('pedro@sys:~$ ' + val, 'cmd');
+
+          switch(val) {
+            case 'help':
+              printLine('Comandos disponibles: skills, contact, exp, location, whoami, clear, matrix, sudo');
+              break;
+            case 'skills':
+              printLine('Sistemas: Linux, WinServer, Docker, AWS, Azure\nSeguridad: Firewalls, VPNs, Scripting (Bash/PowerShell)');
+              break;
+            case 'contact':
+              printLine('Email: papuboy049t@hotmail.com | Tel: +34 663 31 39 74');
+              break;
+            case 'exp':
+              printLine('1. Especialización Ciberseguridad (Ilerna)\n2. Prácticas Ticarum (Murcia)\n3. CFGS ASIR');
+              break;
+            case 'location':
+              printLine('📍 Murcia, España (Vehículo propio / Carnet B)');
+              break;
+            case 'whoami':
+              printLine('Pedro Castillo Ortuño - Administrador de Sistemas y Ciberseguridad');
+              break;
+            case 'clear':
+              termOut.innerHTML = '';
+              break;
+            case 'sudo':
+              printLine('User is not in the sudoers file. This incident will be reported.');
+              break;
+            case 'matrix':
+              printLine('Despertando en la red... 🟢 01010000 01100101 01100100 01110010 01101111');
+              break;
+            case '':
+              break;
+            default:
+              printLine('Comando no reconocido: "' + val + '". Escribe "help" para ver la lista.');
+          }
+          termOut.scrollTop = termOut.scrollHeight;
+        }
+      });
+    }
+
+    function printLine(text, type = 'out') {
+      const div = document.createElement('div');
+      if (type === 'cmd') {
+        div.innerHTML = '<span class="term-prompt">pedro@sys:~$</span> <span class="term-cmd">' + text.replace('pedro@sys:~$ ', '') + '</span>';
+      } else {
+        div.className = 'term-out';
+        div.innerText = text;
+      }
+      termOut.appendChild(div);
+    }
+
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.6;
+        this.vy = (Math.random() - 0.5) * 0.6;
+        this.radius = Math.random() * 1.5 + 1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(74, 222, 128, 0.4)';
+        ctx.fill();
+      }
+    }
+
+    const count = Math.min(Math.floor(window.innerWidth / 18), 65);
+    for (let i = 0; i < count; i++) particles.push(new Particle());
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(34, 197, 94, ${0.18 * (1 - dist / 130)})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
