@@ -444,6 +444,17 @@
     }
     .t-body { color: #9cdbb6; font-size: 0.92rem; }
 
+    /* Experiencia y Formación */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .exp-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
     /* Contacto */
     .contact-wrapper {
       display: grid;
@@ -705,10 +716,12 @@
 
     <!-- ================= 3. EXPERIENCIA ================= -->
     <div id="view-exp" class="tab-view">
-      <h2 class="sec-header">Historial Profesional & Académico</h2>
+      <div class="exp-grid">
+      <div>
+      <h2 class="sec-header">Experiencia Profesional</h2>
       <div class="tilt-card">
         <div class="timeline-wrap">
-          
+
           <div class="timeline-node">
             <div class="t-heading">Técnico Informático — Quirónsalud</div>
             <div class="t-meta">Actualidad (Murcia)</div>
@@ -716,15 +729,24 @@
           </div>
 
           <div class="timeline-node">
-            <div class="t-heading">Curso de Especialización en Ciberseguridad en Entornos TI</div>
-            <div class="t-meta">Ilerna // Septiembre 2026 – En curso</div>
-            <p class="t-body">Formación avanzada en análisis forense, bastionado de sistemas operativos, monitorización SIEM y respuesta ante brechas de seguridad.</p>
-          </div>
-
-          <div class="timeline-node">
             <div class="t-heading">Técnico de Sistemas en Prácticas (FCT) — Ticarum</div>
             <div class="t-meta">Marzo 2026 – Junio 2026 (Murcia)</div>
             <p class="t-body">Monitorización continua de bases de datos, automatización de tareas operativas mediante scripting (Bash y PowerShell) y soporte ágil a incidencias.</p>
+          </div>
+
+        </div>
+      </div>
+      </div>
+
+      <div>
+      <h2 class="sec-header">Formación Académica</h2>
+      <div class="tilt-card">
+        <div class="timeline-wrap">
+
+          <div class="timeline-node">
+            <div class="t-heading">Curso de Especialización en Ciberseguridad en Entornos TI</div>
+            <div class="t-meta">Ilerna // Septiembre 2026 – En curso</div>
+            <p class="t-body">Formación avanzada en análisis forense, bastionado de sistemas operativos, monitorización SIEM y respuesta ante brechas de seguridad.</p>
           </div>
 
           <div class="timeline-node">
@@ -739,6 +761,8 @@
           </div>
 
         </div>
+      </div>
+      </div>
       </div>
     </div>
 
@@ -853,7 +877,7 @@
               printLine('Email: pedrocastillocpo@outlook.com | Tel: +34 663 31 39 74');
               break;
             case 'exp':
-              printLine('1. Técnico Informático en Quirónsalud (actualidad)\n2. Especialización Ciberseguridad (Ilerna)\n3. Prácticas Ticarum (Murcia)\n4. CFGS ASIR');
+              printLine('EXPERIENCIA\n1. Técnico Informático en Quirónsalud (actualidad)\n2. Prácticas Ticarum (Murcia)\n\nFORMACIÓN\n1. Especialización Ciberseguridad (Ilerna)\n2. CFGS ASIR\n3. Bachillerato de Ciencias');
               break;
             case 'location':
               printLine('📍 Murcia, España (Vehículo propio / Carnet B)');
