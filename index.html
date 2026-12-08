@@ -4,7 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pedro Castillo // SysAdmin & CyberSecurity Portfolio</title>
-  
+  <meta name="description" content="Pedro Castillo Ortuño, Técnico Informático en Quirónsalud. Administrador de Sistemas (ASIR) especializado en ciberseguridad, redes y automatización. Murcia, España.">
+  <meta name="author" content="Pedro Castillo Ortuño">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://papuboy049t.github.io/MI-WEB/">
+  <meta property="og:title" content="Pedro Castillo Ortuño // SysAdmin & Ciberseguridad">
+  <meta property="og:description" content="Técnico Informático en Quirónsalud. Sistemas, redes, ciberseguridad y automatización con Bash y PowerShell.">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#030d08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030d08'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='30' font-weight='700' fill='%2322c55e' text-anchor='middle'%3EPC%3C/text%3E%3C/svg%3E">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -145,6 +155,22 @@
       color: #030d08;
       font-weight: 700;
       box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+    }
+
+    /* Navbar en móvil */
+    @media (max-width: 600px) {
+      header { top: 0.75rem; }
+      .nav-bar {
+        flex-direction: column;
+        gap: 6px;
+        border-radius: 18px;
+        padding: 8px;
+        width: 100%;
+      }
+      .brand { padding-left: 0; }
+      .nav-tabs { width: 100%; justify-content: space-between; }
+      .tab-btn { padding: 7px 10px; font-size: 0.8rem; flex: 1; justify-content: center; }
+      h1.hero-title { font-size: 2.1rem; }
     }
 
     /* Pestañas */
@@ -730,6 +756,14 @@
             <div>
               <div class="c-tag">RED PROFESIONAL</div>
               <div class="c-text">Ver Perfil en LinkedIn →</div>
+            </div>
+          </a>
+
+          <a href="https://github.com/papuboy049t" target="_blank" rel="noopener" class="contact-item">
+            <div class="contact-item-icon">🐙</div>
+            <div>
+              <div class="c-tag">GITHUB</div>
+              <div class="c-text">github.com/papuboy049t →</div>
             </div>
           </a>
 
