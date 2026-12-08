@@ -531,6 +531,9 @@
       box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
     }
     textarea.form-input-field { min-height: 100px; resize: vertical; }
+    .form-status { margin-top: 0.8rem; font-family: var(--font-mono); font-size: 0.82rem; min-height: 1.2em; }
+    .form-status.ok { color: var(--neon-accent); }
+    .form-status.err { color: #f87171; }
 
     footer {
       margin-top: auto;
@@ -576,6 +579,7 @@
           </p>
           <div class="cta-container">
             <button class="btn btn-glow" onclick="showTab('view-contact')">Contáctame Directamente</button>
+            <a class="btn btn-outline" href="cv/CV-Pedro-Castillo-Ortuno.pdf" download="CV-Pedro-Castillo-Ortuno.pdf">⬇ Descargar CV</a>
             <button class="btn btn-outline" onclick="showTab('view-skills')">Ver Stack Técnico</button>
           </div>
         </div>
@@ -790,6 +794,14 @@
             </div>
           </a>
 
+          <a href="cv/CV-Pedro-Castillo-Ortuno.pdf" download="CV-Pedro-Castillo-Ortuno.pdf" class="contact-item">
+            <div class="contact-item-icon">📄</div>
+            <div>
+              <div class="c-tag">CURRÍCULUM</div>
+              <div class="c-text">Descargar CV en PDF ⬇</div>
+            </div>
+          </a>
+
           <a href="https://linkedin.com" target="_blank" class="contact-item">
             <div class="contact-item-icon">💼</div>
             <div>
@@ -816,7 +828,8 @@
         </div>
 
         <div class="form-panel">
-          <form action="mailto:pedrocastillocpo@outlook.com" method="post" enctype="text/plain">
+          <form id="contact-form" action="mailto:pedrocastillocpo@outlook.com" method="post" enctype="text/plain">
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
             <div class="form-row">
               <label for="fname" class="form-label">&gt; Nombre / Empresa</label>
               <input type="text" id="fname" name="Nombre" class="form-input-field" placeholder="Ej. Reclutador / Empresa IT" required>
@@ -830,6 +843,7 @@
               <textarea id="fmsg" name="Mensaje" class="form-input-field" placeholder="Escribe aquí los detalles del puesto o propuesta..."></textarea>
             </div>
             <button type="submit" class="btn btn-glow" style="width: 100%; justify-content: center;">Enviar Mensaje Directo</button>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
 
@@ -855,6 +869,41 @@
       );
       if (targetBtn) targetBtn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== Formulario de contacto (Formspree) =====
+    // Pega aquí el ID de tu formulario de Formspree (lo que va después de /f/ en su URL).
+    // Mientras esté vacío, el formulario abre el programa de correo del visitante.
+    const FORMSPREE_ID = '';
+
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+    if (contactForm && FORMSPREE_ID) {
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = contactForm.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        formStatus.className = 'form-status';
+        formStatus.textContent = 'Enviando...';
+        try {
+          const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            contactForm.reset();
+            formStatus.className = 'form-status ok';
+            formStatus.textContent = '✔ Mensaje enviado. Te responderé lo antes posible.';
+          } else {
+            throw new Error();
+          }
+        } catch (err) {
+          formStatus.className = 'form-status err';
+          formStatus.textContent = '✖ No se pudo enviar. Escríbeme a pedrocastillocpo@outlook.com';
+        }
+        btn.disabled = false;
+      });
     }
 
     const termInput = document.getElementById('term-in');
